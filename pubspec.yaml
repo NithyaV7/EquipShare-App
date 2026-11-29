@@ -1,7 +1,7 @@
 name: equishare
 description: EquiShare - local surplus food and medicine redistributor.
 publish_to: 'none'
-version: 0.6.0+6
+version: 0.7.0+7
 
 environment:
   sdk: ^3.3.0
@@ -35,3 +35,4 @@ flutter:
   uses-material-design: true
   assets:
     - assets/rules_v1.json
+    - assets/branding/logo.png

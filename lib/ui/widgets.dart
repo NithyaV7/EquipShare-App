@@ -35,7 +35,7 @@ class VerdictBadge extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final (bg, fg, label) = switch (v) {
-      Verdict.cleared => (Tokens.primaryLight, const Color(0xFF173D1C), 'Cleared'),
+      Verdict.cleared => (Tokens.successLight, const Color(0xFF14532D), 'Cleared'),
       Verdict.flagged => (const Color(0xFFFFE9B8), const Color(0xFF5A3C00), 'Flagged'),
       Verdict.blocked => (Tokens.errorSurface, Tokens.error, 'Blocked'),
       Verdict.review => (const Color(0xFFE3E8EA), Tokens.text, 'Review'),

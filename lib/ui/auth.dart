@@ -46,7 +46,7 @@ class _LoginScreenState extends State<LoginScreen> {
       body: SafeArea(
         child: ListView(padding: const EdgeInsets.all(24), children: [
           const SizedBox(height: 24),
-          const Icon(Icons.eco, size: 56, color: Tokens.primary),
+          Center(child: Image.asset('assets/branding/logo.png', height: 96)),
           const SizedBox(height: 8),
           const Text('EquiShare',
               textAlign: TextAlign.center,

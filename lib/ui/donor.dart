@@ -458,7 +458,7 @@ class DispatchScreen extends StatelessWidget {
       body: Padding(
         padding: const EdgeInsets.all(24),
         child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
-          const Icon(Icons.check_circle, size: 80, color: Tokens.primary),
+          const Icon(Icons.check_circle, size: 80, color: Tokens.success),
           const SizedBox(height: 12),
           Text('${r.name} has been notified.',
               textAlign: TextAlign.center,

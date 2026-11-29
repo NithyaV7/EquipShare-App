@@ -23,6 +23,12 @@ jobs:
           channel: stable
       - name: Generate web files
         run: flutter create . --project-name equishare --org lk.equishare --platforms=web
+      - name: Apply branding
+        run: |
+          cp branding/web/favicon.png web/favicon.png
+          cp branding/web/icons/*.png web/icons/
+          sed -i 's/"background_color": "#[0-9A-Fa-f]*"/"background_color": "#F1F8F2"/; s/"theme_color": "#[0-9A-Fa-f]*"/"theme_color": "#2E7D3A"/; s/"name": "equishare"/"name": "EquiShare"/; s/"short_name": "equishare"/"short_name": "EquiShare"/' web/manifest.json
+          sed -i 's|<title>equishare</title>|<title>EquiShare</title>|; s|content="equishare"|content="EquiShare"|' web/index.html
       - name: Remove the default sample test
         run: rm -f test/widget_test.dart
       - run: flutter pub get
@@ -72,6 +78,12 @@ jobs:
           grep -n "uses-permission" $M
           grep -n -B2 -A8 "release {" $G
           grep -n -A4 "^android {" $G
+      - name: Apply branding
+        run: |
+          for d in mdpi hdpi xhdpi xxhdpi xxxhdpi; do
+            cp branding/android/mipmap-$d/ic_launcher.png android/app/src/main/res/mipmap-$d/ic_launcher.png
+          done
+          sed -i 's/android:label="equishare"/android:label="EquiShare"/' android/app/src/main/AndroidManifest.xml
       - name: Remove the default sample test
         run: rm -f test/widget_test.dart
       - run: flutter pub get

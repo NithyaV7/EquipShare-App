@@ -2,13 +2,16 @@ import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 class Tokens {
-  static const primary = Color(0xFF2E7D3A);
+  static const primary = Color(0xFF2E7D3A); // brand green
   static const primaryLight = Color(0xFFA5D9A7);
   static const background = Color(0xFFF1F8F2);
+  static const surface = Color(0xFFFFFFFF);
   static const text = Color(0xFF263338);
   static const warning = Color(0xFFF9AB25);
   static const error = Color(0xFFC0392B);
   static const errorSurface = Color(0xFFFDEAEA);
+  static const success = Color(0xFF2E7D3A);
+  static const successLight = Color(0xFFA5D9A7);
 }
 
 /// Inter for body text, Poppins for titles. Fonts download once, then are cached.

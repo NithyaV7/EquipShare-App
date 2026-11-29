@@ -133,7 +133,7 @@ class _ChatScreenState extends State<ChatScreen> {
                           constraints:
                               BoxConstraints(maxWidth: MediaQuery.of(context).size.width * 0.8),
                           decoration: BoxDecoration(
-                            color: m.mine ? Tokens.primary : Colors.white,
+                            color: m.mine ? Tokens.primary : Tokens.surface,
                             borderRadius: BorderRadius.circular(12),
                           ),
                           child: Text(m.text,
