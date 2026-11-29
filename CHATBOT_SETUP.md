@@ -24,3 +24,9 @@ The assistant answers questions about the app and general food and medicine hand
 1. Check that AI Logic is switched on with the Gemini Developer API (steps above).
 2. Google retires older model names. The name is a single line, `kAiModel`, in `lib/chat/chat_service.dart`. Look up the current model names in the Firebase AI Logic documentation and change that line.
 3. The error text appears in brackets under the message. Send it to me if you need help.
+
+## Changing model names without a new release
+The model names come from Firebase Remote Config, parameter `ai_models` (names separated by commas). If it is not set, the app uses the defaults in `lib/chat/chat_service.dart`. See APPCHECK_SETUP.md for the steps.
+
+## App Check
+Firebase requires App Check for the assistant. See APPCHECK_SETUP.md.

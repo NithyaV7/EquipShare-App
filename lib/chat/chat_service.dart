@@ -1,9 +1,10 @@
 import 'dart:async';
 import 'package:firebase_ai/firebase_ai.dart';
+import 'package:firebase_remote_config/firebase_remote_config.dart';
 
-/// Gemini model names the assistant tries, in order. Google retires old names over time.
-/// If the assistant says a model was not found, check the current names in the Firebase
-/// AI Logic documentation and edit this list.
+/// Default Gemini model names, tried in order. Google retires old names over time, so the
+/// live list is read from Firebase Remote Config (parameter ai_models, comma separated).
+/// These defaults are used if Remote Config is unreachable.
 const kAiModels = ['gemini-3.8-flash', 'gemini-3.5-flash-lite', 'gemini-3.6-flash'];
 
 /// How long to wait for an answer before showing an error.
@@ -33,11 +34,37 @@ class ChatService {
   static final ChatService instance = ChatService._();
 
   int _modelIndex = 0;
+  List<String> _models = List.of(kAiModels);
+  bool _modelsLoaded = false;
   GenerativeModel? _model;
   ChatSession? _chat;
 
+  /// Reads the model list from Remote Config once. Falls back to the defaults.
+  Future<void> _loadModels() async {
+    if (_modelsLoaded) return;
+    _modelsLoaded = true;
+    try {
+      final rc = FirebaseRemoteConfig.instance;
+      await rc.setDefaults({'ai_models': kAiModels.join(',')});
+      await rc.setConfigSettings(RemoteConfigSettings(
+        fetchTimeout: const Duration(seconds: 8),
+        minimumFetchInterval: const Duration(hours: 1),
+      ));
+      await rc.fetchAndActivate();
+      final list = rc
+          .getString('ai_models')
+          .split(',')
+          .map((e) => e.trim())
+          .where((e) => e.isNotEmpty)
+          .toList();
+      if (list.isNotEmpty) _models = list;
+    } catch (_) {
+      // Keep the defaults.
+    }
+  }
+
   GenerativeModel _m() => _model ??= FirebaseAI.googleAI().generativeModel(
-        model: kAiModels[_modelIndex],
+        model: _models[_modelIndex],
         systemInstruction: Content.system(_guide),
       );
 
@@ -46,8 +73,9 @@ class ChatService {
 
   /// Runs a request with a time limit. If the model name is rejected, tries the next one.
   Future<T> _run<T>(Future<T> Function() request) async {
+    await _loadModels();
     Object? last;
-    for (var i = _modelIndex; i < kAiModels.length; i++) {
+    for (var i = _modelIndex; i < _models.length; i++) {
       if (i != _modelIndex) {
         _modelIndex = i;
         _model = null;
@@ -130,6 +158,8 @@ String aiErrorMessage(Object e) {
     why = 'No internet connection. The assistant needs internet.';
   } else if (lower.contains('quota') || lower.contains('429') || lower.contains('rate')) {
     why = 'The assistant is busy or the free limit was reached. Try again in a minute.';
+  } else if (lower.contains('app check')) {
+    why = 'The assistant needs App Check to be set up for this device. See APPCHECK_SETUP.md in the project.';
   } else if (lower.contains('no longer available') || lower.contains('update your code')) {
     why = 'A model name used by the assistant has been retired by Google. The list of model names in the app needs updating.';
   } else if (lower.contains('not found') ||

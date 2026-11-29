@@ -1,7 +1,7 @@
 name: equishare
 description: EquiShare - local surplus food and medicine redistributor.
 publish_to: 'none'
-version: 0.5.0+5
+version: 0.6.0+6
 
 environment:
   sdk: ^3.3.0
@@ -23,6 +23,8 @@ dependencies:
   firebase_auth: any
   firebase_messaging: any
   firebase_ai: any
+  firebase_app_check: any
+  firebase_remote_config: any
   cloud_firestore: any
 
 dev_dependencies:
