@@ -7,10 +7,10 @@ build/
 *.iml
 .vscode/
 pubspec.lock
-android/
-ios/
-web/
-linux/
-macos/
-windows/
+/android/
+/ios/
+/web/
+/linux/
+/macos/
+/windows/
 .metadata
